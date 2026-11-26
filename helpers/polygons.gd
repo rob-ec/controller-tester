@@ -6,7 +6,7 @@ static func draw_circle_polygon(polygon: Polygon2D, points_nb: int, radius: floa
 	
 	polygon.polygon = points
 	
-static func draw_square_polygon(polygon: Polygon2D, size: int) -> void:
+static func draw_square_polygon(polygon: Polygon2D, size: float) -> void:
 	var points = PackedVector2Array()
 	
 	points.push_back(Vector2.ZERO)
@@ -16,7 +16,7 @@ static func draw_square_polygon(polygon: Polygon2D, size: int) -> void:
 	
 	polygon.polygon = points
 	
-static func draw_rectangle_polygon(polygon: Polygon2D, width: int, height: int) -> void:
+static func draw_rectangle_polygon(polygon: Polygon2D, width: float, height: float) -> void:
 	var points = PackedVector2Array()
 	
 	points.push_back(Vector2.ZERO)
