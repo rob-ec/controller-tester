@@ -8,6 +8,7 @@ enum Stick {LEFT, RIGHT}
 @export var radius: float = 50.0
 @export var background: Color
 @export var stick_color: Color
+@export var stick_color_pressed: Color = Color(0.213, 0.336, 0.747, 1.0)
 
 @onready var cyrcle: Polygon2D = $Stick
 @onready var inner_cyrcle: Polygon2D = $Stick/Internal
@@ -32,6 +33,20 @@ func _process(_delta: float) -> void:
 	var available_space = radius - inner_cyrcle_radius
 	var movement = available_space * input_vector()
 	inner_cyrcle.position = movement
+	
+	if _is_pressed():
+		inner_cyrcle.color = stick_color_pressed
+	else:
+		inner_cyrcle.color = stick_color
+
+func _is_pressed() -> bool:
+	if stick == Stick.LEFT:
+		return Input.is_action_just_pressed("button_stick_l")
+	
+	if stick == Stick.RIGHT:
+		return Input.is_action_just_pressed("button_stick_r")
+	
+	return false
 
 func input_vector() -> Vector2:
 	if stick == Stick.LEFT:
