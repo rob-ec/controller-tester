@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bm3ldv04s5wl8"]
+
+[ext_resource type="Script" uid="uid://hh7d4jvg3ca" path="res://joystick/button_shoulder.gd" id="1_qbxxw"]
+
+[node name="ButtonShoulder" type="Node2D" unique_id=82873586]
+script = ExtResource("1_qbxxw")
+
+[node name="Buttton" type="Polygon2D" parent="." unique_id=1884047225]

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cjpj32mo6mqqf"]
+
+[ext_resource type="Script" uid="uid://xmuafy5wyc7k" path="res://joystick/trigger.gd" id="1_qydyi"]
+
+[node name="Trigger" type="Node2D" unique_id=1254987121]
+script = ExtResource("1_qydyi")
+
+[node name="ButtonTrigger" type="Polygon2D" parent="." unique_id=804871957]
+
+[node name="TriggerIndicator" type="Polygon2D" parent="ButtonTrigger" unique_id=815684701]

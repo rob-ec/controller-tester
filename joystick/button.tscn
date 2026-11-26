@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://debi3ujy8tvl3"]
+
+[ext_resource type="Script" uid="uid://6x5kkmku7x4" path="res://joystick/button.gd" id="1_5qixr"]
+
+[node name="Button" type="Node2D" unique_id=1377287273]
+script = ExtResource("1_5qixr")
+
+[node name="Button" type="Polygon2D" parent="." unique_id=1117806169]

@@ -1,0 +1,53 @@
+extends Node2D
+
+enum ButtonType {
+	SELECT,
+	START
+}
+
+var polygons = preload("res://helpers/polygons.gd")
+
+@onready var button: Polygon2D = $CButton
+
+@export var button_type: ButtonType = ButtonType.START
+@export var radius: float = 10.0
+@export var default_color: Color
+@export var pressed_color: Color
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	_set_pressed_color()
+	
+	var points_nb = max(8, int(radius * 2))
+	default_color = Color(0.081, 0.081, 0.081, 1.0)
+	
+	polygons.draw_circle_polygon(button, points_nb, radius)
+	button.color = default_color
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if _pressed():
+		button.color = pressed_color
+	else:
+		button.color = default_color
+
+func _set_pressed_color() -> void:
+	if button_type == ButtonType.START:
+		pressed_color = Color(0.251, 0.292, 0.851, 1.0)
+		return
+	
+	if button_type == ButtonType.SELECT:
+		pressed_color = Color(0.733, 0.0, 0.0, 1.0)
+		return
+	
+	pressed_color = Color(0.745, 0.509, 0.98, 1.0)
+
+func _pressed() -> bool:
+	if (button_type == ButtonType.START) and Input.is_action_just_pressed("button_start"):
+		return true
+	
+	if (button_type == ButtonType.SELECT) and Input.is_action_just_pressed("button_select"):
+		return true
+	
+	return false

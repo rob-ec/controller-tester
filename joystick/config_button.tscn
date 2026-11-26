@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://vxc2vmybi8lw"]
+
+[ext_resource type="Script" uid="uid://ciw6et0jrl1w3" path="res://joystick/config_button.gd" id="1_2xe1u"]
+
+[node name="ConfigButton" type="Node2D" unique_id=1822628750]
+script = ExtResource("1_2xe1u")
+
+[node name="CButton" type="Polygon2D" parent="." unique_id=77585457]

@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://btn1hmx1o8u0a"]
+
+[ext_resource type="Script" uid="uid://mhb6f5m6ownv" path="res://level/table.gd" id="1_sk2h6"]
+[ext_resource type="PackedScene" uid="uid://ipjdy5pk8y61" path="res://joystick/stick.tscn" id="2_ysrk4"]
+[ext_resource type="PackedScene" uid="uid://debi3ujy8tvl3" path="res://joystick/button.tscn" id="3_0lg8q"]
+[ext_resource type="PackedScene" uid="uid://bwls4e8ihprk2" path="res://joystick/dpad.tscn" id="4_4ocb5"]
+[ext_resource type="PackedScene" uid="uid://vxc2vmybi8lw" path="res://joystick/config_button.tscn" id="5_jynjr"]
+[ext_resource type="PackedScene" uid="uid://cjpj32mo6mqqf" path="res://joystick/trigger.tscn" id="6_fiedi"]
+[ext_resource type="PackedScene" uid="uid://bm3ldv04s5wl8" path="res://joystick/button_shoulder.tscn" id="7_jvwby"]
+
+[node name="Table" type="Node2D" unique_id=1170822054]
+script = ExtResource("1_sk2h6")
+
+[node name="DPad" type="Node2D" parent="." unique_id=14104903]
+
+[node name="DPadUp" parent="DPad" unique_id=1308148664 instance=ExtResource("4_4ocb5")]
+position = Vector2(479, 322)
+
+[node name="DPadDown" parent="DPad" unique_id=754520690 instance=ExtResource("4_4ocb5")]
+position = Vector2(479, 372)
+dpad = 3
+
+[node name="DPadLeft" parent="DPad" unique_id=1600211391 instance=ExtResource("4_4ocb5")]
+position = Vector2(453, 347)
+dpad = 0
+
+[node name="DPadRight" parent="DPad" unique_id=217164874 instance=ExtResource("4_4ocb5")]
+position = Vector2(505, 347)
+dpad = 1
+
+[node name="LeftStick" parent="." unique_id=380052818 instance=ExtResource("2_ysrk4")]
+position = Vector2(408, 263)
+
+[node name="RightStick" parent="." unique_id=576798472 instance=ExtResource("2_ysrk4")]
+position = Vector2(674, 357)
+stick = 1
+
+[node name="Buttons" type="Node2D" parent="." unique_id=1727819965]
+
+[node name="ButtonA" parent="Buttons" unique_id=502822775 instance=ExtResource("3_0lg8q")]
+position = Vector2(734, 299)
+
+[node name="ButtonY" parent="Buttons" unique_id=295906380 instance=ExtResource("3_0lg8q")]
+position = Vector2(734, 240)
+button_type = 0
+
+[node name="ButtonB" parent="Buttons" unique_id=925506418 instance=ExtResource("3_0lg8q")]
+position = Vector2(765, 270)
+button_type = 2
+
+[node name="ButtonX" parent="Buttons" unique_id=374417388 instance=ExtResource("3_0lg8q")]
+position = Vector2(703, 270)
+button_type = 1
+
+[node name="Config" type="Node2D" parent="." unique_id=1489876442]
+
+[node name="Start" parent="Config" unique_id=1822628750 instance=ExtResource("5_jynjr")]
+position = Vector2(673, 221)
+
+[node name="Select" parent="Config" unique_id=1001165348 instance=ExtResource("5_jynjr")]
+position = Vector2(480, 221)
+button_type = 0
+
+[node name="TriggerR" parent="." unique_id=1254987121 instance=ExtResource("6_fiedi")]
+position = Vector2(786, 134)
+trigger = 1
+
+[node name="TriggerL" parent="." unique_id=676687879 instance=ExtResource("6_fiedi")]
+position = Vector2(432, 134)
+
+[node name="ButtonR" parent="." unique_id=82873586 instance=ExtResource("7_jvwby")]
+position = Vector2(707, 149)
+side = 1
+
+[node name="ButtonL" parent="." unique_id=1181940629 instance=ExtResource("7_jvwby")]
+position = Vector2(333, 149)
